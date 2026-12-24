@@ -1,0 +1,57 @@
+=== 1. GREP: Find all ERROR lines ===
+2026-12-24 09:02:45 ERROR 10.0.0.55 POST /login 401 Invalid password
+2026-12-24 09:05:33 ERROR 10.0.0.55 POST /login 401 Invalid password
+2026-12-24 09:07:22 ERROR 203.0.113.8 GET /api/data 500 Server Error
+2026-12-24 09:09:14 ERROR 10.0.0.55 POST /login 401 Invalid password
+
+=== 2. GREP -E: Extract all IP addresses ===
+192.168.1.10
+10.0.0.55
+192.168.1.10
+172.16.0.23
+10.0.0.55
+192.168.1.12
+203.0.113.8
+192.168.1.10
+10.0.0.55
+192.168.1.12
+
+=== 3. PIPELINE: Count requests per IP (sort | uniq -c | sort -nr) ===
+      3 192.168.1.10
+      3 10.0.0.55
+      2 192.168.1.12
+      1 203.0.113.8
+      1 172.16.0.23
+
+=== 4. AWK: Print Date, Level, IP, and Status Code ===
+2026-12-24 INFO 192.168.1.10 200
+2026-12-24 ERROR 10.0.0.55 401
+2026-12-24 INFO 192.168.1.10 200
+2026-12-24 WARN 172.16.0.23 403
+2026-12-24 ERROR 10.0.0.55 401
+2026-12-24 INFO 192.168.1.12 200
+2026-12-24 ERROR 203.0.113.8 500
+2026-12-24 INFO 192.168.1.10 200
+2026-12-24 ERROR 10.0.0.55 401
+2026-12-24 INFO 192.168.1.12 200
+
+=== 5. SED: Replace 'ERROR' with 'CRITICAL' (preview only) ===
+2026-12-24 09:02:45 CRITICAL 10.0.0.55 POST /login 401 Invalid password
+2026-12-24 09:05:33 CRITICAL 10.0.0.55 POST /login 401 Invalid password
+2026-12-24 09:07:22 CRITICAL 203.0.113.8 GET /api/data 500 Server Error
+2026-12-24 09:09:14 CRITICAL 10.0.0.55 POST /login 401 Invalid password
+
+=== 6. CUT: Extract only the HTTP Method and Endpoint ===
+GET /index.html
+POST /login
+GET /dashboard
+GET /admin
+POST /login
+
+=== 7. TR: Convert log levels to lowercase ===
+      4 error
+      5 info
+      1 warn
+
+=== 8. WC: Total lines, words, and characters in log ===
+ 10  79 618 /home/nandhini/linux-phase1/day4-text-processing/scripts/sample_server.log
