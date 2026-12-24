@@ -1,0 +1,5 @@
+788K	/home/nandhini/Linux/Task-1-Nginx-Setup/Task-1-Nginx-Setup/screenshots/linux_openhack.docx
+672K	/home/nandhini/Linux/.git/objects/bd/8f41192577aa504a7da81afbd31d1c2101e4d0
+112K	/home/nandhini/Everything.tar
+52K	/home/nandhini/linux-phase1/day1-environment/screenshots/day1_colors.png
+44K	/home/nandhini/linux-phase1/.git/objects/d1/a69b7a44f2b3354285637ce7ccb16353aaadd3
