@@ -1,0 +1,12 @@
+=== DEFAULT UMASK ===
+0022
+u=rwx,g=rx,o=rx
+=== CREATE READ-ONLY & SHARED DIRECTORIES ===
+=== VERIFY DIRECTORY PERMISSIONS ===
+dr-xr-xr-x 2 nandhini nandhini 4096 Dec 24 04:25 /tmp/perm_lab/readonly_dir
+drwxrwxr-t 2 nandhini nandhini 4096 Dec 24 04:25 /tmp/perm_lab/shared_dir
+-r--r--r-- 1 nandhini nandhini 22 Dec 24 04:25 /tmp/perm_lab/readonly_dir/info.txt
+=== TRY WRITING TO READ-ONLY FILE (expected to fail) ===
+Blocked as expected!
+=== CHOWN / CHGRP EXAMPLE (using current user/group) ===
+drwxrwxr-t 2 nandhini nandhini 4096 Dec 24 04:25 /tmp/perm_lab/shared_dir

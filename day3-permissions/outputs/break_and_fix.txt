@@ -1,0 +1,7 @@
+=== 1. BREAK PERMISSIONS (remove execute: 644) ===
+-rw-r--r-- 1 nandhini nandhini 73 Dec 24 04:25 /home/nandhini/linux-phase1/day3-permissions/scripts/broken_script.sh
+-bash: /home/nandhini/linux-phase1/day3-permissions/scripts/broken_script.sh: Permission denied
+
+=== 2. FIX PERMISSIONS (add execute: 755) ===
+-rwxr-xr-x 1 nandhini nandhini 73 Dec 24 04:25 /home/nandhini/linux-phase1/day3-permissions/scripts/broken_script.sh
+Success! Script permissions are fixed and executable.
