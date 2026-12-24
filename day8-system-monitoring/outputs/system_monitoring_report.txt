@@ -1,0 +1,48 @@
+============================================================
+           LINUX SYSTEM MONITORING REPORT
+  Generated: 2026-12-24 04:40:14 | Host: NANDHINI2008
+============================================================
+
+[1] SYSTEM UPTIME & CPU LOAD
+ 04:40:14 up 47 min,  1 user,  load average: 0.07, 0.14, 0.10
+
+[2] MEMORY UTILIZATION
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       518Mi       6.9Gi       3.5Mi       335Mi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+[3] DISK UTILIZATION (/)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.4G  954G   1% /
+
+[4] TOP 5 MEMORY-CONSUMING PROCESSES
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         285  0.0  0.2 107044 22272 ?        Ssl  03:52   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+root          43  0.0  0.2  66824 16608 ?        S<s  03:52   0:00 /usr/lib/systemd/systemd-journald
+root           1  0.0  0.1  22228 12656 ?        Ss   03:52   0:01 /sbin/init
+systemd+     105  0.0  0.1  21344 12160 ?        Ss   03:52   0:00 /usr/lib/systemd/systemd-resolved
+nandhini     461  0.0  0.1  20328 11136 ?        Ss   03:52   0:00 /usr/lib/systemd/systemd --user
+
+[5] TOP 5 CPU-CONSUMING PROCESSES
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.1  22228 12656 ?        Ss   03:52   0:01 /sbin/init
+root          90  0.0  0.0  25208  6524 ?        Ss   03:52   0:00 /usr/lib/systemd/systemd-udevd
+nandhini     412  0.0  0.0   6876  5632 pts/0    Ss   03:52   0:00 -bash
+nandhini    2576  0.0  0.0   4756  3200 ?        Ss   04:31   0:00 /bin/bash /home/nandhini/linux-phase1/day5-processes/scripts/heartbeat.sh
+root         411  0.0  0.0   3088  1156 ?        S    03:52   0:00 /init
+
+[6] RECENT SYSTEM ERRORS (journalctl / syslog)
+Dec 24 03:51:21 NANDHINI2008 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 03:51:21 NANDHINI2008 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 24 03:51:23 NANDHINI2008 login[413]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+Dec 24 03:51:23 NANDHINI2008 login[413]: PAM adding faulty module: pam_lastlog.so
+Dec 24 03:52:06 NANDHINI2008 unknown: WSL (244) ERROR: CheckConnection: getaddrinfo() failed: -5
+
+[7] FAILED SERVICES
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+[8] OVERALL SYSTEM HEALTH
+STATUS: HEALTHY (Disk: 1%, Memory: 7%)
+============================================================

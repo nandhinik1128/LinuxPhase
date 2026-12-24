@@ -1,0 +1,76 @@
+=== 1. /var/log CONTENTS ===
+total 6.4M
+lrwxrwxrwx  1 root      root              39 Aug  5  2025 README -> ../../usr/share/doc/systemd/README.logs
+-rw-r--r--  1 root      root             434 Dec 24 04:24 alternatives.log
+-rw-r--r--  1 root      root            7.4K Sep 22 08:27 alternatives.log.1
+-rw-r--r--  1 root      root            1.9K Aug 13 04:00 alternatives.log.2.gz
+drwxr-x---  2 root      adm             4.0K Nov 17 01:24 apache2
+drwxr-xr-x  2 root      root            4.0K Dec 24 04:30 apt
+-rw-r-----  1 syslog    adm             4.7K Dec 24 04:31 auth.log
+-rw-r-----  1 syslog    adm              14K Dec 24 03:51 auth.log.1
+-rw-r-----  1 syslog    adm             1.3K Dec 17 08:21 auth.log.2.gz
+-rw-r-----  1 syslog    adm              833 Dec  9 03:24 auth.log.3.gz
+-rw-r-----  1 syslog    adm              434 Nov 29 11:47 auth.log.4.gz
+-rw-r--r--  1 root      root            116K Aug  5  2025 bootstrap.log
+-rw-rw----  1 root      utmp               0 Dec  2 14:27 btmp
+-rw-rw----  1 root      utmp               0 Nov 17 01:24 btmp.1
+
+=== 2. DISK USAGE (df -h) ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.4G  954G   1% /
+
+=== 3. DIRECTORY SIZE (du -sh ~/linux-phase1/*) ===
+4.0K	/home/nandhini/linux-phase1/README.md
+88K	/home/nandhini/linux-phase1/day1-environment
+152K	/home/nandhini/linux-phase1/day2-filesystem
+104K	/home/nandhini/linux-phase1/day3-permissions
+96K	/home/nandhini/linux-phase1/day4-text-processing
+164K	/home/nandhini/linux-phase1/day5-processes
+132K	/home/nandhini/linux-phase1/day6-networking
+120K	/home/nandhini/linux-phase1/day7-shell-scripting
+24K	/home/nandhini/linux-phase1/day8-system-monitoring
+
+=== 4. MEMORY USAGE (free -h) ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       516Mi       7.0Gi       3.5Mi       216Mi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+=== 5. SYSTEM UPTIME & LOAD ===
+ 04:40:08 up 47 min,  1 user,  load average: 0.08, 0.14, 0.10
+
+=== 6. VIRTUAL MEMORY & CPU STATS (vmstat) ===
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0      0 7358060   4804 216908    0    0   440   211  319    0  0  0 99  0  0  0
+ 0  0      0 7357556   4804 217172    0    0     0     0  207   92  0  0 100  0  0  0
+ 0  0      0 7357428   4804 217172    0    0     0     0   53   33  0  0 100  0  0  0
+
+=== 7. KERNEL MESSAGES (dmesg - last 10 lines) ===
+[    4.001943] kvm_intel: Using Hyper-V Enlightened VMCS
+[    4.329588] intel_rapl_msr: PL4 support detected.
+[    6.323035] systemd-journald[43]: /var/log/journal/3e71220127ab4a53ae0b2b1caa1a5ccd/user-1000.journal: Journal file uses a different sequence number ID, rotating.
+[    7.257269] WSL (244) ERROR: CheckConnection: getaddrinfo() failed: -5
+[   48.732452] hv_balloon: Max. dynamic memory size: 8012 MB
+[  613.462922] mini_init (228): drop_caches: 1
+[  797.765777] mini_init (228): drop_caches: 1
+[  890.223896] mini_init (228): drop_caches: 1
+[ 2031.142797] mini_init (228): drop_caches: 1
+[ 2401.191617] mini_init (228): drop_caches: 1
+
+=== 8. JOURNALCTL FILTERS (time, priority, service) ===
+Dec 24 03:51:21 NANDHINI2008 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 03:51:21 NANDHINI2008 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 03:51:21 NANDHINI2008 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 24 03:51:21 NANDHINI2008 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 03:51:21 NANDHINI2008 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 03:51:21 NANDHINI2008 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 03:51:21 NANDHINI2008 kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 24 03:51:23 NANDHINI2008 login[413]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+Dec 24 03:51:23 NANDHINI2008 login[413]: PAM adding faulty module: pam_lastlog.so
+Dec 24 03:52:06 NANDHINI2008 unknown: WSL (244) ERROR: CheckConnection: getaddrinfo() failed: -5
+-- No entries --
+
+=== 9. FAILED SERVICES ===
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
