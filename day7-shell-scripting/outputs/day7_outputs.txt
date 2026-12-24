@@ -1,0 +1,42 @@
+=== sys_info.sh ===
+=== System Information ===
+Hostname: NANDHINI2008
+User:     nandhini
+OS:       Linux 6.6.87.2-microsoft-standard-WSL2
+Uptime:   up 45 minutes
+
+=== check_file.sh (valid & missing) ===
+PASS: 'notes/day7_notes.md' exists.
+FAIL: 'nonexistent.txt' does not exist.
+
+=== check_disk.sh ===
+Root Disk Usage: 1% (Threshold: 80%)
+Status: PASS
+
+=== check_process.sh ===
+PASS: Process 'bash' is running.
+
+=== backup_dir.sh ===
+Backup created: /home/nandhini/linux-phase1/day7-shell-scripting/outputs/backup_20261224_043732.tar.gz
+
+=== gen_log.sh ===
+Log entry added to: /home/nandhini/linux-phase1/day7-shell-scripting/outputs/activity_2026-12-24.log
+
+============================================
+        SYSTEM HEALTH CHECK REPORT
+============================================
+Hostname          : NANDHINI2008
+Current User      : nandhini
+IP Address        : 172.29.205.50
+CPU               : 12th Gen Intel(R) Core(TM) i5-12450H (12 cores)
+Disk Usage (/)    : 1%
+Memory Usage      : 7%
+Running Processes : 44
+System Uptime     : up 45 minutes
+--------------------------------------------
+              HEALTH CHECKS
+--------------------------------------------
+[PASS] Disk usage (1%) is below 80%
+[PASS] Memory usage (7%) is below 85%
+[PASS] Network connectivity is active
+============================================
