@@ -1,0 +1,5 @@
+- **Day 1:** Installation, Environment & Terminal Customization
+- **Day 2:** Filesystem & Navigation
+- **Day 3:** Permissions & Ownership
+- **Day 4:** Text Processing
+- **Day 5:** Package Management & Processes
