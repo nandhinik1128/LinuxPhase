@@ -1,0 +1,11 @@
+[Unit]
+Description=Linux Phase 1 Heartbeat Demo Service
+After=network.target
+
+[Service]
+ExecStart=/home/nandhini/linux-phase1/day5-processes/scripts/heartbeat.sh
+Restart=always
+User=nandhini
+
+[Install]
+WantedBy=multi-user.target

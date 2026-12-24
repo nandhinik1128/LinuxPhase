@@ -1,0 +1,12 @@
+● heartbeat.service - Linux Phase 1 Heartbeat Demo Service
+     Loaded: loaded (/etc/systemd/system/heartbeat.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-24 04:31:06 UTC; 29ms ago
+   Main PID: 2576 (heartbeat.sh)
+      Tasks: 2 (limit: 9304)
+     Memory: 820.0K (peak: 1.2M)
+        CPU: 6ms
+     CGroup: /system.slice/heartbeat.service
+             ├─2576 /bin/bash /home/nandhini/linux-phase1/day5-processes/scripts/heartbeat.sh
+             └─2579 sleep 10
+
+Dec 24 04:31:06 NANDHINI2008 systemd[1]: Started heartbeat.service - Linux Phase 1 Heartbeat Demo Service.

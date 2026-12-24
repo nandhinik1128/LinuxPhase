@@ -1,0 +1,59 @@
+=== 1. VIEW RUNNING PROCESSES (ps) ===
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.1  21788 12656 ?        Ss   03:52   0:01 /sbin/init
+root           2  0.0  0.0   3072  1792 ?        Sl   03:52   0:00 /init
+root           6  0.0  0.0   3120  2268 ?        Sl   03:52   0:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root          43  0.0  0.2  66824 16608 ?        S<s  03:52   0:00 /usr/lib/systemd/systemd-journald
+root          90  0.0  0.0  25208  6524 ?        Ss   03:52   0:00 /usr/lib/systemd/systemd-udevd
+systemd+     105  0.0  0.1  21344 12160 ?        Ss   03:52   0:00 /usr/lib/systemd/systemd-resolved
+systemd+     106  0.0  0.0  91036  7296 ?        Ssl  03:52   0:00 /usr/lib/systemd/systemd-timesyncd
+root         168  0.0  0.0   4240  2432 ?        Ss   03:52   0:00 /usr/sbin/cron -f -P
+message+     169  0.0  0.0   9660  4736 ?        Ss   03:52   0:00 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+
+=== 2. REAL-TIME SNAPSHOT (top in batch mode, 1 iteration) ===
+top - 04:30:50 up 38 min,  1 user,  load average: 0.18, 0.15, 0.10
+Tasks:  40 total,   1 running,  39 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   7763.2 total,   6781.9 free,    524.3 used,    614.2 buff/cache     
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   7238.9 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   21788  12656   9328 S   0.0   0.2   0:01.01 systemd
+      2 root      20   0    3072   1792   1792 S   0.0   0.0   0:00.01 init-sy+
+      6 root      20   0    3120   2268   1920 S   0.0   0.0   0:00.29 init
+     43 root      19  -1   66824  16608  15712 S   0.0   0.2   0:00.35 systemd+
+     90 root      20   0   25208   6524   4992 S   0.0   0.1   0:00.57 systemd+
+    105 systemd+  20   0   21344  12160  10368 S   0.0   0.2   0:00.11 systemd+
+    106 systemd+  20   0   91036   7296   6528 S   0.0   0.1   0:00.13 systemd+
+    168 root      20   0    4240   2432   2304 S   0.0   0.0   0:00.01 cron
+
+=== 3. START A BACKGROUND PROCESS ===
+Started background process: sleep 300 with PID=2479
+    PID STAT  NI CMD
+   2479 S      0 sleep 300
+
+=== 4. PAUSE (SIGSTOP) AND RESUME (SIGCONT) ===
+After SIGSTOP (look for 'T' = stopped):
+    PID STAT  NI CMD
+   2479 T      0 sleep 300
+After SIGCONT (back to 'S' = sleeping):
+    PID STAT  NI CMD
+   2479 S      0 sleep 300
+
+=== 5. CHANGE PROCESS PRIORITY (nice / renice) ===
+2479 (process ID) old priority 0, new priority 10
+After renice to 10:
+    PID STAT  NI CMD
+   2479 SN    10 sleep 300
+
+=== 6. STOP (KILL) THE PROCESS ===
+    PID STAT  NI CMD
+Process 2479 successfully terminated!
+
+=== 7. MONITOR SYSTEM RESOURCES ===
+ 04:30:51 up 38 min,  1 user,  load average: 0.18, 0.15, 0.10
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       524Mi       6.6Gi       3.5Mi       614Mi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.4G  954G   1% /
